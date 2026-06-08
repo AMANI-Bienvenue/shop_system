@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AB SHOP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo-section">
+                <h1>AB SHOP</h1>
+                <p>Product Management & Documentation</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+
+            <div class="form-divider">
+                <p>New user?</p>
+                <a href="register.html" class="btn-secondary">Request Account</a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            var email = document.getElementById('email').value;
+            var password = document.getElementById('password').value;
+
+            // Admin credentials
+            if (email === 'admin@shop.com' && password === 'admin123') {
+                localStorage.setItem('user', JSON.stringify({
+                    email: email,
+                    isAdmin: true,
+                    loginTime: new Date().toLocaleString()
+                }));
+                window.location.href = 'dashboard.html';
+                return;
+            }
+
+            // Regular user login (check approved users)
+            var requests = JSON.parse(localStorage.getItem('registrationRequests') || '[]');
+            var approvedUser = requests.find(function(r) {
+                return r.email === email && r.status === 'approved';
+            });
+
+            if (approvedUser) {
+                // Store password in a simple way (for demo only)
+                if (password.length >= 6) {
+                    localStorage.setItem('user', JSON.stringify({
+                        email: email,
+                        shopname: approvedUser.shopname,
+                        isAdmin: false,
+                        loginTime: new Date().toLocaleString()
+                    }));
+                    window.location.href = 'dashboard.html';
+                    return;
+                }
+            }
+
+            alert('Invalid credentials. Please check your email and password, or request a new account.');
+        });
+    </script>
+</body>
+</html>

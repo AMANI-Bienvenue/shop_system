@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AB SHOP</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-page">
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>AB SHOP</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                📊 Dashboard
+            </a>
+            <a href="#analytics" class="nav-link" data-section="analytics">
+                📈 Analytics
+            </a>
+            <a href="#financial" class="nav-link" data-section="financial">
+                💹 Financial Report
+            </a>
+            <a href="#incoming" class="nav-link" data-section="incoming">
+                📥 Incoming Products
+            </a>
+            <a href="#outgoing" class="nav-link" data-section="outgoing">
+                📤 Outgoing Products
+            </a>
+            <a href="#inventory" class="nav-link" data-section="inventory">
+                📦 Inventory List
+            </a>
+            <a href="#reports" class="nav-link" data-section="reports">
+                📋 Reports
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <p id="userEmail" style="font-size: 12px; color: #999;"></p>
+            </div>
+            <button id="adminPanelBtn" onclick="goToAdminPanel()" class="btn-admin" style="display: none;">Admin Panel</button>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="top-bar">
+            <h1 id="pageTitle">Dashboard</h1>
+            <div class="top-bar-info">
+                <span id="currentTime"></span>
+                <button onclick="toggleMenu()" class="menu-toggle">☰</button>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-icon">📦</div>
+                        <div class="card-content">
+                            <h3>Total Stock</h3>
+                            <p id="totalProducts" class="card-value">0</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">💰</div>
+                        <div class="card-content">
+                            <h3>Total Revenue</h3>
+                            <p id="totalRevenue" class="card-value">Rwf 0</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">💵</div>
+                        <div class="card-content">
+                            <h3>Total Cost</h3>
+                            <p id="totalCost" class="card-value">Rwf 0</p>
+                        </div>
+                    </div>
+                    <div class="card profit-card">
+                        <div class="card-icon">✓</div>
+                        <div class="card-content">
+                            <h3>Profit/Loss</h3>
+                            <p id="profitLoss" class="card-value">Rwf 0</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📈</div>
+                        <div class="card-content">
+                            <h3>Profit Margin</h3>
+                            <p id="profitMargin" class="card-value">0%</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📊</div>
+                        <div class="card-content">
+                            <h3>Transactions</h3>
+                            <p id="transactionCount" class="card-value">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="quick-stats">
+                        <h3>📊 Performance Metrics</h3>
+                        <div class="metrics-list">
+                            <div class="metric-item">
+                                <span>Average Transaction:</span>
+                                <strong id="avgTransaction">Rwf 0</strong>
+                            </div>
+                            <div class="metric-item">
+                                <span>Inventory Value:</span>
+                                <strong id="inventoryValue">Rwf 0</strong>
+                            </div>
+                            <div class="metric-item">
+                                <span>Items Sold:</span>
+                                <strong id="itemsSold">0</strong>
+                            </div>
+                            <div class="metric-item">
+                                <span>Return on Investment:</span>
+                                <strong id="roi">0%</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-stats">
+                        <h3>🔝 Top Performers</h3>
+                        <div id="topPerformers" class="performance-list">
+                            <p style="text-align: center; color: #999;">No data available</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="profitLossChart"></canvas>
+                </div>
+
+                <div class="quick-stats">
+                    <h3>📍 Recent Activity</h3>
+                    <div id="recentActivity" class="activity-list">
+                        <p style="text-align: center; color: #999;">No recent activity</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics" class="section">
+                <div class="section-header">
+                    <h2>📈 Business Analytics</h2>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Sales vs Purchases</h3>
+                        <canvas id="salesVsPurchasesChart"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Category Distribution</h3>
+                        <canvas id="categoryDistributionChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Monthly Trends</h3>
+                        <canvas id="monthlyTrendChart"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Profit Margin by Category</h3>
+                        <canvas id="marginByCategory"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Financial Report Section -->
+            <section id="financial" class="section">
+                <div class="section-header">
+                    <h2>💹 Financial Report</h2>
+                </div>
+
+                <div class="financial-grid">
+                    <div class="financial-card">
+                        <div class="financial-header">Revenue Analysis</div>
+                        <div class="financial-content">
+                            <div class="financial-row">
+                                <span>Total Revenue:</span>
+                                <strong id="finRevenue" class="amount">Rwf 0</strong>
+                            </div>
+                            <div class="financial-row">
+                                <span>Average per Sale:</span>
+                                <strong id="finAvgSale" class="amount">Rwf 0</strong>
+                            </div>
+                            <div class="financial-row">
+                                <span>Highest Sale:</span>
+                                <strong id="finHighestSale" class="amount">Rwf 0</strong>
+                            </div>
+                            <div class="financial-row">
+                                <span>Number of Sales:</span>
+                                <strong id="finSalesCount">0</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="financial-card">
+                        <div class="financial-header">Cost Analysis</div>
+                        <div class="financial-content">
+                            <div class="financial-row">
+                                <span>Total Cost:</span>
+                                <strong id="finCost" class="amount">Rwf 0</strong>
+                            </div>
+                            <div class="financial-row">
+                                <span>Average per Purchase:</span>
+                                <strong id="finAvgPurchase" class="amount">Rwf 0</strong>
+                            </div>
+                            <div class="financial-row">
+                                <span>Highest Purchase:</span>
+                                <strong id="finHighestPurchase" class="amount">Rwf 0</strong>
+                            </div>
+                            <div class="financial-row">
+                                <span>Number of Purchases:</span>
+                                <strong id="finPurchaseCount">0</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="financial-card">
+                        <div class="financial-header">Profitability</div>
+                        <div class="financial-content">
+                            <div class="financial-row">
+                                <span>Gross Profit:</span>
+                                <strong id="finGrossProfit" class="amount success">Rwf 0</strong>
+                            </div>
+                            <div class="financial-row">
+                                <span>Profit Margin (%):</span>
+                                <strong id="finProfitMargin" class="percentage">0%</strong>
+                            </div>
+                            <div class="financial-row">
+                                <span>ROI (%):</span>
+                                <strong id="finROI" class="percentage">0%</strong>
+                            </div>
+                            <div class="financial-row">
+                                <span>Break-even Stock:</span>
+                                <strong id="finBreakeven">0 units</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="export-section">
+                    <button class="btn-export" onclick="exportFinancialReport()">📥 Export Financial Report</button>
+                    <button class="btn-export" onclick="printFinancialReport()">🖨️ Print Report</button>
+                </div>
+            </section>
+
+            <!-- Incoming Products Section -->
+            <section id="incoming" class="section">
+                <div class="section-header">
+                    <h2>Record Incoming Products</h2>
+                </div>
+
+                <form id="incomingForm" class="product-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="incoming-product">Product Name</label>
+                            <input type="text" id="incoming-product" name="productName" placeholder="Enter product name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="incoming-category">Category</label>
+                            <select id="incoming-category" name="category" required>
+                                <option value="">Select Category</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Furniture">Furniture</option>
+                                <option value="Stationery">Stationery</option>
+                                <option value="Clothing">Clothing</option>
+                                <option value="Food">Food</option>
+                                <option value="Groceries">Groceries</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="incoming-quantity">Quantity</label>
+                            <input type="number" id="incoming-quantity" name="quantity" placeholder="Enter quantity" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="incoming-price">Unit Price (Rwf)</label>
+                            <input type="number" id="incoming-price" name="price" placeholder="Enter unit price" step="0.01" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="incoming-supplier">Supplier Name</label>
+                            <input type="text" id="incoming-supplier" name="supplier" placeholder="Enter supplier name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="incoming-date">Date</label>
+                            <input type="date" id="incoming-date" name="date" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="incoming-notes">Notes</label>
+                        <textarea id="incoming-notes" name="notes" placeholder="Add any additional notes" rows="3"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">✓ Record Incoming</button>
+                </form>
+
+                <div class="records-list">
+                    <h3>Incoming Records</h3>
+                    <div id="incomingList" class="list-items">
+                        <p style="text-align: center; color: #999;">No incoming records yet</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Outgoing Products Section -->
+            <section id="outgoing" class="section">
+                <div class="section-header">
+                    <h2>Record Outgoing Products</h2>
+                </div>
+
+                <form id="outgoingForm" class="product-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="outgoing-product">Product Name</label>
+                            <input type="text" id="outgoing-product" name="productName" placeholder="Enter product name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="outgoing-category">Category</label>
+                            <select id="outgoing-category" name="category" required>
+                                <option value="">Select Category</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Furniture">Furniture</option>
+                                <option value="Stationery">Stationery</option>
+                                <option value="Clothing">Clothing</option>
+                                <option value="Food">Food</option>
+                                <option value="Groceries">Groceries</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="outgoing-quantity">Quantity Sold</label>
+                            <input type="number" id="outgoing-quantity" name="quantity" placeholder="Enter quantity" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="outgoing-price">Selling Price (Rwf)</label>
+                            <input type="number" id="outgoing-price" name="price" placeholder="Enter selling price" step="0.01" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="outgoing-customer">Customer Name</label>
+                            <input type="text" id="outgoing-customer" name="customer" placeholder="Enter customer name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="outgoing-date">Date</label>
+                            <input type="date" id="outgoing-date" name="date" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="outgoing-notes">Notes</label>
+                        <textarea id="outgoing-notes" name="notes" placeholder="Add any additional notes" rows="3"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">✓ Record Outgoing</button>
+                </form>
+
+                <div class="records-list">
+                    <h3>Outgoing Records</h3>
+                    <div id="outgoingList" class="list-items">
+                        <p style="text-align: center; color: #999;">No outgoing records yet</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Inventory List Section -->
+            <section id="inventory" class="section">
+                <div class="section-header">
+                    <h2>Current Inventory</h2>
+                </div>
+
+                <div class="inventory-controls">
+                    <input type="text" id="searchInventory" placeholder="Search products..." class="search-box">
+                    <select id="filterCategory" class="filter-select">
+                        <option value="">All Categories</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Food">Food</option>
+                        <option value="Groceries">Groceries</option>
+                        <option value="Books">Books</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="table-responsive">
+                    <table id="inventoryTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Quantity In</th>
+                                <th>Quantity Out</th>
+                                <th>Current Stock</th>
+                                <th>Avg Price</th>
+                                <th>Total Value</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryBody">
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: #999;">No inventory data</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="section">
+                <div class="section-header">
+                    <h2>Reports & Analytics</h2>
+                </div>
+
+                <div class="reports-container">
+                    <div class="report-card">
+                        <h3>Summary</h3>
+                        <div class="report-content">
+                            <p><strong>Total Incoming Value:</strong> <span id="reportIncomingValue">Rwf 0</span></p>
+                            <p><strong>Total Outgoing Value:</strong> <span id="reportOutgoingValue">Rwf 0</span></p>
+                            <p><strong>Profit/Loss:</strong> <span id="reportProfit">Rwf 0</span></p>
+                        </div>
+                    </div>
+
+                    <div class="report-card">
+                        <h3>By Category</h3>
+                        <div id="reportByCategory" class="report-content">
+                            <p style="color: #999;">No data available</p>
+                        </div>
+                    </div>
+
+                    <div class="report-card">
+                        <h3>Top Selling Products</h3>
+                        <div id="reportTopSelling" class="report-content">
+                            <p style="color: #999;">No sales data available</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="analytics.js"></script>
+    <script>
+        // Format amount with commas as thousand separators
+        function formatAmount(amount) {
+            return parseFloat(amount).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+
+        // Initialize dashboard
+        checkUserLogin();
+        loadDashboard();
+        setupFormHandlers();
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        function checkUserLogin() {
+            var user = JSON.parse(localStorage.getItem('user'));
+            if (!user) {
+                // Create a default demo user
+                user = { email: 'admin@shop.com', password: 'password', isAdmin: true };
+                localStorage.setItem('user', JSON.stringify(user));
+            }
+            document.getElementById('userEmail').textContent = user.email;
+            
+            // Show admin panel button if user is admin
+            if (user.isAdmin) {
+                document.getElementById('adminPanelBtn').style.display = 'block';
+            }
+        }
+
+        function updateTime() {
+            var now = new Date();
+            document.getElementById('currentTime').textContent = now.toLocaleTimeString();
+        }
+
+        function setupFormHandlers() {
+            document.getElementById('incomingForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addIncomingProduct();
+            });
+
+            document.getElementById('outgoingForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addOutgoingProduct();
+            });
+        }
+
+        function addIncomingProduct() {
+            var formData = {
+                type: 'incoming',
+                product: document.getElementById('incoming-product').value,
+                category: document.getElementById('incoming-category').value,
+                quantity: parseInt(document.getElementById('incoming-quantity').value),
+                price: parseFloat(document.getElementById('incoming-price').value),
+                supplier: document.getElementById('incoming-supplier').value,
+                date: document.getElementById('incoming-date').value,
+                notes: document.getElementById('incoming-notes').value,
+                timestamp: new Date().toLocaleString(),
+                id: Date.now()
+            };
+
+            let records = JSON.parse(localStorage.getItem('inventoryRecords') || '[]');
+            records.push(formData);
+            localStorage.setItem('inventoryRecords', JSON.stringify(records));
+
+            alert('✓ Incoming product recorded successfully!');
+            document.getElementById('incomingForm').reset();
+            loadDashboard();
+            displayIncomingRecords();
+            updateProfessionalDashboard();
+        }
+
+        function addOutgoingProduct() {
+            var formData = {
+                type: 'outgoing',
+                product: document.getElementById('outgoing-product').value,
+                category: document.getElementById('outgoing-category').value,
+                quantity: parseInt(document.getElementById('outgoing-quantity').value),
+                price: parseFloat(document.getElementById('outgoing-price').value),
+                customer: document.getElementById('outgoing-customer').value,
+                date: document.getElementById('outgoing-date').value,
+                notes: document.getElementById('outgoing-notes').value,
+                timestamp: new Date().toLocaleString(),
+                id: Date.now()
+            };
+
+            let records = JSON.parse(localStorage.getItem('inventoryRecords') || '[]');
+            records.push(formData);
+            localStorage.setItem('inventoryRecords', JSON.stringify(records));
+
+            alert('✓ Outgoing product recorded successfully!');
+            document.getElementById('outgoingForm').reset();
+            loadDashboard();
+            displayOutgoingRecords();
+            updateProfessionalDashboard();
+        }
+
+        function loadDashboard() {
+            var records = JSON.parse(localStorage.getItem('inventoryRecords') || '[]');
+            
+            var totalProducts = 0;
+            var incomingCount = 0;
+            var outgoingCount = 0;
+            var totalValue = 0;
+
+            records.forEach(record => {
+                if (record.type === 'incoming') {
+                    incomingCount += record.quantity;
+                    totalValue += record.quantity * record.price;
+                } else {
+                    outgoingCount += record.quantity;
+                }
+            });
+
+            totalProducts = incomingCount - outgoingCount;
+
+            document.getElementById('totalProducts').textContent = totalProducts;
+
+            displayRecentActivity(records);
+            displayIncomingRecords();
+            displayOutgoingRecords();
+            displayInventoryList();
+            displayReports(records);
+            
+            // Update professional analytics dashboard
+            updateProfessionalDashboard();
+        }
+
+        function displayRecentActivity(records) {
+            const recent = records.slice(-5).reverse();
+            const activityHtml = recent.map(r => {
+                const icon = r.type === 'incoming' ? '📥' : '📤';
+                return `<div class="activity-item">
+                    ${icon} <strong>${r.product}</strong> - ${r.type === 'incoming' ? 'Received' : 'Sold'} ${r.quantity} units on ${r.date}
+                </div>`;
+            }).join('');
+
+            document.getElementById('recentActivity').innerHTML = activityHtml || '<p style="text-align: center; color: #999;">No recent activity</p>';
+        }
+
+        function displayIncomingRecords() {
+            const records = JSON.parse(localStorage.getItem('inventoryRecords') || '[]');
+            const incoming = records.filter(r => r.type === 'incoming');
+            
+            const html = incoming.map(r => `
+                <div class="list-item">
+                    <div class="item-header">
+                        <h4>${r.product}</h4>
+                        <span class="item-date">${r.date}</span>
+                    </div>
+                    <div class="item-details">
+                        <span>Qty: ${r.quantity}</span>
+                        <span>Price: Rwf ${formatAmount(r.price)}</span>
+                        <span>Supplier: ${r.supplier}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('incomingList').innerHTML = html || '<p style="text-align: center; color: #999;">No incoming records</p>';
+        }
+
+        function displayOutgoingRecords() {
+            const records = JSON.parse(localStorage.getItem('inventoryRecords') || '[]');
+            const outgoing = records.filter(r => r.type === 'outgoing');
+            
+            const html = outgoing.map(r => `
+                <div class="list-item">
+                    <div class="item-header">
+                        <h4>${r.product}</h4>
+                        <span class="item-date">${r.date}</span>
+                    </div>
+                    <div class="item-details">
+                        <span>Qty: ${r.quantity}</span>
+                        <span>Price: Rwf ${formatAmount(r.price)}</span>
+                        <span>Customer: ${r.customer}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('outgoingList').innerHTML = html || '<p style="text-align: center; color: #999;">No outgoing records</p>';
+        }
+
+        function displayInventoryList() {
+            const records = JSON.parse(localStorage.getItem('inventoryRecords') || '[]');
+            const inventory = {};
+
+            records.forEach(r => {
+                if (!inventory[r.product]) {
+                    inventory[r.product] = {
+                        category: r.category,
+                        quantityIn: 0,
+                        quantityOut: 0,
+                        totalCostIn: 0,
+                        totalCostOut: 0
+                    };
+                }
+                if (r.type === 'incoming') {
+                    inventory[r.product].quantityIn += r.quantity;
+                    inventory[r.product].totalCostIn += r.quantity * r.price;
+                } else {
+                    inventory[r.product].quantityOut += r.quantity;
+                    inventory[r.product].totalCostOut += r.quantity * r.price;
+                }
+            });
+
+            const tbody = document.getElementById('inventoryBody');
+            if (Object.keys(inventory).length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #999;">No inventory data</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = Object.entries(inventory).map(([product, data]) => {
+                const currentStock = data.quantityIn - data.quantityOut;
+                const avgPrice = data.quantityIn > 0 ? (data.totalCostIn / data.quantityIn).toFixed(2) : 0;
+                const totalValue = (currentStock * avgPrice).toFixed(2);
+
+                return `<tr>
+                    <td>${product}</td>
+                    <td>${data.category}</td>
+                    <td>${data.quantityIn}</td>
+                    <td>${data.quantityOut}</td>
+                    <td class="${currentStock < 10 ? 'stock-low' : ''}">${currentStock}</td>
+                    <td>Rwf ${formatAmount(avgPrice)}</td>
+                    <td>Rwf ${formatAmount(totalValue)}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        function displayReports(records) {
+            let totalIncoming = 0;
+            let totalOutgoing = 0;
+            const categoryData = {};
+
+            records.forEach(r => {
+                if (r.type === 'incoming') {
+                    totalIncoming += r.quantity * r.price;
+                } else {
+                    totalOutgoing += r.quantity * r.price;
+                }
+
+                if (!categoryData[r.category]) {
+                    categoryData[r.category] = 0;
+                }
+                categoryData[r.category] += r.quantity;
+            });
+
+            const profit = totalOutgoing - totalIncoming;
+            document.getElementById('reportIncomingValue').textContent = 'Rwf ' + formatAmount(totalIncoming);
+            document.getElementById('reportOutgoingValue').textContent = 'Rwf ' + formatAmount(totalOutgoing);
+            document.getElementById('reportProfit').textContent = (profit >= 0 ? '+ ' : '') + 'Rwf ' + formatAmount(profit);
+
+            const categoryHtml = Object.entries(categoryData).map(([cat, qty]) => `<p>${cat}: ${qty} units</p>`).join('');
+            document.getElementById('reportByCategory').innerHTML = categoryHtml || '<p style="color: #999;">No data</p>';
+        }
+
+        // Navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = this.getAttribute('data-section');
+                
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                
+                this.classList.add('active');
+                document.getElementById(section).classList.add('active');
+                
+                const titles = {
+                    'dashboard': '📊 Dashboard',
+                    'analytics': '📈 Business Analytics',
+                    'financial': '💹 Financial Report',
+                    'incoming': '📥 Incoming Products',
+                    'outgoing': '📤 Outgoing Products',
+                    'inventory': '📦 Inventory List',
+                    'reports': '📋 Reports & Analytics'
+                };
+                document.getElementById('pageTitle').textContent = titles[section];
+                
+                // Refresh charts when analytics or financial sections are opened
+                if (section === 'analytics' || section === 'financial') {
+                    setTimeout(() => {
+                        updateProfessionalDashboard();
+                    }, 100);
+                }
+            });
+        });
+
+        function goToAdminPanel() {
+            window.location.href = 'admin_panel.html';
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('user');
+                window.location.href = 'index.html';
+            }
+        }
+
+        function toggleMenu() {
+            document.querySelector('.sidebar').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
